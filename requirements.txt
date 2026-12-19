@@ -1,0 +1,9 @@
+requests
+google-genai
+python-dotenv
+pytest
+langgraph
+streamlit
+reportlab
+pydantic
+httpx
