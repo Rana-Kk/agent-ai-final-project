@@ -90,15 +90,6 @@ The app opens in your browser (usually at http://localhost:8501).
 - **Skipped files** are files the AI did not see (too large, over the size budget, or not downloadable), with the reason.
 - The overall label ("Fulfilled", "Partially Fulfilled", ...) covers the functional requirements only. Quality criteria are reported separately, so read both parts together.
 
-## Safeguards
-
-- **Numbered code:** source lines are shown to the model as `N: code`, so it cites real line numbers.
-- **Evidence required:** `Met` and `Partially Met` need at least one confirmed file and line range; otherwise they become `Unclear`.
-- **Untrusted data:** repository text is placed in delimited blocks, and instructions found inside it are ignored.
-- **Neutral wording:** the model describes what the code does and does not speculate about intent, effort or copying.
-- **Repeatable output:** temperature 0, a JSON response schema, and automatic retries for temporary API errors.
-- **Clear errors:** missing or private repositories, empty repositories, GitHub rate limits and missing API keys each give a readable message.
-
 ## Configuration
 
 Limits are in `config/settings.py`:
@@ -137,13 +128,3 @@ python -m pytest tests -q
 
 The tests run without network access: Gemini and GitHub are replaced by simulated responses. They cover GitHub error handling, the size budget, Gemini retries, the verification rules, the report and PDF output, the interface, and a complete run of the five-agent workflow.
 
-## Limitations
-
-- The review is static, so run-time behaviour is not observed.
-- The AI can still misjudge borderline items. Always check the cited evidence.
-- Only the files that fit the size budget are analysed, and the code is sent to the model twice (code review and checklist evaluation).
-- So far the system has been tested on only a few very small repositories.
-
-## Authors
-
-[Add group member names]
