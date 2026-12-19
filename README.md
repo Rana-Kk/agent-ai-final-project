@@ -4,8 +4,6 @@ Evidence-based, multi-agent code review for instructors.
 
 Give the app a student's GitHub repository, the assignment description and the evaluation criteria. A team of five AI agents checks the code against every requirement and criterion and produces a report in which **each finding points to a file and line range that you can verify**. The report is a decision-support aid, **not a grade**: the final evaluation is always the instructor's.
 
-> Final project of **[course name]**, **[group number]**.
-
 ## Features
 
 - Reads any public GitHub repository (file tree, README and source files) within a controlled size budget.
